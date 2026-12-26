@@ -361,3 +361,14 @@ infografico/
 /pm/.lock.json.lock
 
 apps/desktop/.dist-build*
+
+# Render Free trial: runtime state stays outside the source checkout.
+# इन नियमों को root .gitignore में जोड़ने के लिए समीक्षा करें।
+# मौजूदा नियम हटाएँ नहीं। Runtime data repo से बाहर /opt/data में ही रखें।
+/deploy/render-free/.env
+/deploy/render-free/.env.*
+!/deploy/render-free/.env.example
+/deploy/render-free/config.yaml
+/deploy/render-free/*backup*
+/deploy/render-free/*.db*
+/deploy/render-free/auth.json

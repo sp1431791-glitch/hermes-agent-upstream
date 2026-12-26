@@ -1,0 +1,158 @@
+# केवल सीमित, अस्थायी text-chat प्रयोग। हर start पर start.sh इसे config.yaml बनाता है।
+model:
+  provider: openrouter
+  default: openrouter/free
+fallback_providers: []
+max_concurrent_sessions: 1
+max_live_sessions: 1
+agent:
+  max_turns: 8
+# browser, terminal, paid search, image/audio और delegation tools शामिल नहीं हैं।
+toolsets: [memory]
+platform_toolsets:
+  telegram: [memory]
+  cli: [memory]
+webapp:
+  enabled: true
+  host: 127.0.0.1
+  port: 19120
+  public_url: "${RENDER_EXTERNAL_URL}"
+dashboard:
+  trusted_proxies: [127.0.0.1]
+  session_token_auth:
+    enabled: false
+gateway:
+  allow_all_users: false
+  multiplex_profiles: false
+telegram:
+  require_mention: true
+  # non-empty hard group-chat gate; यह किसी वास्तविक numeric chat ID से match नहीं होगा।
+  # adapter.py:5823; खाली allowlist सभी groups को block नहीं करती।
+  allowed_chats: render-free-no-groups
+  group_allow_from: []
+  group_allowed_chats: []
+  guest_mode: false
+  allow_bots: false
+  observe_unmentioned_group_messages: false
+persistence:
+  provider: sqlite
+memory:
+  provider: ""
+  memory_enabled: true
+  user_profile_enabled: true
+  nudge_interval: 0
+compression:
+  enabled: false
+auxiliary:
+  free_only: true
+  # स्रोत का वास्तविक free SKU; उपलब्धता बदल सकती है। कोई paid fallback नहीं।
+  openrouter_model: nvidia/nemotron-3-ultra-550b-a55b:free
+  background_review:
+    enabled: false
+security:
+  allow_lazy_installs: false
+mcp_servers: {}
+
+# The 0.1 CPU cap needs more than the default 10s for Basic-auth registration.
+plugins:
+  enabled: []
+  auto_update_check_hours: 0
+  auto_apply: false
+  load_timeout_seconds: 120
+  disabled:
+    - browser/browser_use
+    - browser/browserbase
+    - browser/firecrawl
+    - computer_use/cua
+    - config_backends/remote
+    - cron_providers/chronos
+    - dashboard_auth/drain
+    - dashboard_auth/nous
+    - dashboard_auth/self_hosted
+    - dashboard_auth/session_token
+    - delegation/default
+    - disk-cleanup
+    - image_gen/deepinfra
+    - image_gen/fal
+    - image_gen/krea
+    - image_gen/meta-ai
+    - image_gen/openai
+    - image_gen/openai-codex
+    - image_gen/openrouter
+    - image_gen/xai
+    - model-providers/actual
+    - model-providers/ai-gateway
+    - model-providers/alibaba
+    - model-providers/alibaba-coding-plan
+    - model-providers/anthropic
+    - model-providers/arcee
+    - model-providers/azure-foundry
+    - model-providers/bedrock
+    - model-providers/commandcode
+    - model-providers/custom
+    - model-providers/deepinfra
+    - model-providers/deepseek
+    - model-providers/fireworks
+    - model-providers/gmi
+    - model-providers/huggingface
+    - model-providers/kilocode
+    - model-providers/kimi-coding
+    - model-providers/lmstudio
+    - model-providers/meta-ai
+    - model-providers/minimax
+    - model-providers/nebius-token-factory
+    - model-providers/nous
+    - model-providers/novita
+    - model-providers/nvidia
+    - model-providers/ollama-cloud
+    - model-providers/openai-codex
+    - model-providers/opencode-zen
+    - model-providers/qwen-oauth
+    - model-providers/router
+    - model-providers/stepfun
+    - model-providers/tencent-tokenhub
+    - model-providers/upstage
+    - model-providers/vertex
+    - model-providers/xai
+    - model-providers/xiaomi
+    - model-providers/zai
+    - platforms/a2a
+    - platforms/bluebubbles
+    - platforms/buzz
+    - platforms/discord
+    - platforms/email
+    - platforms/google_chat
+    - platforms/irc
+    - platforms/line
+    - platforms/matrix
+    - platforms/mattermost
+    - platforms/ntfy
+    - platforms/photon
+    - platforms/raft
+    - platforms/signal
+    - platforms/simplex
+    - platforms/slack
+    - platforms/sms
+    - platforms/teams
+    - platforms/whatsapp
+    - platforms/whatsapp_cloud
+    - security-guidance
+    - video_gen/deepinfra
+    - video_gen/fal
+    - video_gen/openrouter
+    - video_gen/xai
+    - web/brave_free
+    - web/ddgs
+    - web/exa
+    - web/firecrawl
+    - web/keenable
+    - web/openai_native
+    - web/parallel
+    - web/perplexity
+    - web/searxng
+    - web/tavily
+    - web/xai
+curator:
+  enabled: false
+checkpoints:
+  enabled: false

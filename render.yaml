@@ -1,0 +1,41 @@
+# Limited ephemeral trial. Initial Blueprint sync creates/deploys a service.
+# Check workspace billing/quotas and provide secrets securely before creating.
+services:
+  - type: web
+    name: Hermes-X-Free
+    runtime: docker
+    repo: https://github.com/sp1431791-glitch/hermes-agent-upstream
+    branch: main
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: /bin/sh /opt/hermes/deploy/render-free/start.sh
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: HERMES_HOME
+        value: /opt/data
+      - key: HERMES_DASHBOARD
+        value: "0"
+      - key: HERMES_GATEWAY_NO_SUPERVISE
+        value: "1"
+      - key: HERMES_DISABLE_LAZY_INSTALLS
+        value: "1"
+      - key: GATEWAY_ALLOW_ALL_USERS
+        value: "false"
+      - key: TELEGRAM_ALLOW_ALL_USERS
+        value: "false"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ALLOWED_USERS
+        sync: false
+      - key: HERMES_DASHBOARD_BASIC_AUTH_USERNAME
+        sync: false
+      - key: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH
+        sync: false
+      - key: HERMES_DASHBOARD_BASIC_AUTH_SECRET
+        sync: false
